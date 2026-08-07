@@ -32,7 +32,7 @@ RP2350-Touch-AMOLED-1.75 集成了 1.75 英寸电容触摸屏和音频模块，�
 
 如果您遇到任何问题：
 
-- 请先查看 [Issues](https://gitee.com/waveshare/esp32-s3-touch-lcd-4.3-c/issues) 版块。
+- 请先查看 [Issues](https://gitee.com/waveshare/rp2350-touch-amoled-1.75/issues) 版块。
 - 创建一个新的 Issue 并提供详细信息。
 - 参考文档获取故障排除提示。
 - 联系微雪团队并提供订单号以获取技术支持。

@@ -32,7 +32,7 @@ We welcome contributions! Here’s how you can help:
 
 If you encounter any issues:
 
-- Check the [Issues](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4.3C/issues) section.
+- Check the [Issues](https://github.com/waveshareteam/RP2350-Touch-AMOLED-1.75/issues) section.
 - Create a new issue with detailed information.
 - Refer to the documentation for troubleshooting tips.
 - Contact the Waveshare team and provide the order number to obtain technical support.
