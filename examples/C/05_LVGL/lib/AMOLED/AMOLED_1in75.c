@@ -181,6 +181,25 @@ void AMOLED_1IN75_SetBrightness(uint8_t brightness){
 
 
 /******************************************************************************
+function :	Wait for the PIO state machine to finish shifting out the TX FIFO
+            before deasserting chip select. dma_channel_is_busy() only tells
+            us the DMA engine has finished feeding the FIFO; the state
+            machine can still have FIFO words plus its output shift register
+            left to clock out onto the wire.
+parameter:
+******************************************************************************/
+static void AMOLED_1IN75_WaitShiftOut(void)
+{
+    while (!pio_sm_is_tx_fifo_empty(qspi.pio, qspi.sm)) {
+        tight_loop_contents();
+    }
+    // An empty FIFO still leaves the OSR mid-shift. At clkdiv 1.0 the 4-wire
+    // program emits a byte every 4 cycles, so a few hundred nanoseconds covers
+    // the shifter; 2us is a cheap margin against a transfer of tens of us.
+    busy_wait_us(2);
+}
+
+/******************************************************************************
 function :	Clear screen
 parameter:
 ******************************************************************************/
@@ -214,6 +233,7 @@ void AMOLED_1IN75_Clear(uint16_t Color) {
         while(dma_channel_is_busy(dma_tx));
     }
 
+    AMOLED_1IN75_WaitShiftOut();
     QSPI_Deselect(qspi);
 }
 
@@ -243,7 +263,8 @@ void AMOLED_1IN75_Display(uint16_t *Image)
     
     // Waiting for DMA transfer to complete
     while(dma_channel_is_busy(dma_tx));
-    QSPI_Deselect(qspi);             
+    AMOLED_1IN75_WaitShiftOut();
+    QSPI_Deselect(qspi);
 }
 
 /******************************************************************************
@@ -283,5 +304,6 @@ void AMOLED_1IN75_DisplayWindows(uint32_t Xstart, uint32_t Ystart, uint32_t Xend
         while(dma_channel_is_busy(dma_tx));
     }
 
+    AMOLED_1IN75_WaitShiftOut();
     QSPI_Deselect(qspi);
 }
